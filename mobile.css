@@ -1,0 +1,128 @@
+html,
+body {
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    overscroll-behavior: none;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#canvas-container,
+#canvas-container canvas {
+    touch-action: none;
+}
+
+#ui-layer {
+    padding-top: max(14px, env(safe-area-inset-top));
+}
+
+h1 {
+    font-size: clamp(22px, 8vw, 36px);
+    letter-spacing: 2px;
+}
+
+.folder-upload {
+    display: none !important;
+}
+
+.controls-wrapper {
+    top: auto;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 12px;
+    gap: 7px;
+}
+
+.btn-group {
+    gap: 7px;
+}
+
+.upload-btn {
+    min-width: 0;
+    padding: 11px 10px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.hint-text {
+    display: none;
+}
+
+#webcam-wrapper {
+    top: calc(8px + env(safe-area-inset-top));
+    bottom: auto;
+    left: 8px;
+    width: 92px;
+    height: 69px;
+    z-index: 15;
+}
+
+#status-info {
+    bottom: 2px;
+    left: 2px;
+    right: 2px;
+    padding: 1px 3px;
+    font-size: 8px;
+}
+
+#onboarding {
+    padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+}
+
+.onboarding-card {
+    max-width: 350px;
+    padding: 22px 20px;
+}
+
+.onboarding-card h2 {
+    margin-bottom: 18px;
+    font-size: 18px;
+}
+
+.gesture-list {
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.gesture-emoji {
+    font-size: 27px;
+}
+
+.gesture-list li {
+    grid-template-columns: 34px 1fr;
+    gap: 2px 10px;
+}
+
+.onboarding-note {
+    margin-bottom: 18px;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    .controls-wrapper {
+        top: 50%;
+        right: 10px;
+        bottom: auto;
+        left: auto;
+        width: 190px;
+        transform: translateY(-50%);
+    }
+
+    #webcam-wrapper {
+        width: 112px;
+        height: 84px;
+    }
+
+    .onboarding-card {
+        max-width: 560px;
+        padding: 18px 24px;
+    }
+
+    .gesture-list {
+        gap: 8px;
+    }
+}
