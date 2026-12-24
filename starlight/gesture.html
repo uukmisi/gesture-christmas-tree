@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060e20">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; img-src data: blob:; connect-src 'self' blob:; worker-src blob:; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; img-src data: blob:; connect-src 'self' blob: https://cdn.jsdelivr.net/gh/uukmisi/gesture-christmas-tree@a05227ff344a76093a8887832d268370ee9abd4e/starlight/; worker-src blob:; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>圣诞星笺 · 星光记忆树 · 手势测试</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -579,6 +579,33 @@ body>dialog{overscroll-behavior-y:contain}
  #camAsk .testActions button{padding:6px;font-size:14px}
  #cameraBox #tracking{font-size:12px;letter-spacing:0}
 }
+#gesture[data-load]::before{content:attr(data-load);display:block;position:absolute;pointer-events:none;right:-4px;bottom:-1px;min-width:17px;background:#efd3a0;color:#092032;font:600 10px/16px system-ui,sans-serif;letter-spacing:0;padding:0 4px;text-align:center;border-radius:12px;z-index:4}
+#gesture[data-load]{overflow:visible}
+#camAsk #delivery{display:flex;align-items:center;gap:9px;justify-content:space-between;margin:4px 0 6px}
+#delivery>span{font-size:13px;line-height:1.42;color:#d2c6b4}
+#camAsk #routeMode{width:auto;color:#f2dfb1;min-height:44px;max-width:52%;font-size:15px;line-height:1.35;padding:6px 10px;margin:0;background:#142338;border-radius:12px;border:1px solid #e2c99654}
+#camAsk #routeMode:disabled{opacity:.68}
+#camAsk #testResult{font-variant-numeric:tabular-nums;line-height:1.48}
+#camAsk .row button{min-height:44px}
+#camAsk #handNote{margin-top:0}
+#camAsk .row button:disabled{opacity:.62}
+@media(max-width:375px){#camAsk .row{gap:6px}#camAsk .row button{padding-inline:5px}#camAsk p{font-size:13px}}
+@media(orientation:landscape) and (max-height:535px) and (min-width:548px){
+ #camAsk[open]{width:min(94vw,780px);display:grid;grid-template-columns:44% minmax(0,1fr);column-gap:16px;align-content:center;align-content:safe center;padding:16px 20px;scroll-padding:12px}
+ #camAsk>h2,#camAsk>.how,#camAsk>p:not(#camError){grid-column:1}
+ #camAsk .close{right:6px;top:5px}
+ #camAsk #handStatus{grid-column:2;grid-row:1/5;border:none;padding:0;margin:2px 0}
+ #camAsk #handNote{padding-right:28px}
+ #camAsk h2{font-size:18px;margin:0 0 5px}
+ #camAsk p{font-size:13px;margin:3px 0;line-height:1.4}
+ #camAsk .how{font-size:13px;gap:3px 6px}
+ #camAsk #camError{grid-column:1;grid-row:5}
+ #camAsk .row{grid-column:2;grid-row:5;position:static;margin:0;padding:4px 0 0;gap:6px;background:none;box-shadow:none}
+ #camAsk .row button,#camAsk .testActions button{padding:5px 6px;font-size:14px;flex:1 1 0;min-width:0;min-height:44px}
+ #camAsk #routeMode{font-size:14px;padding:5px 8px}
+ #camAsk #delivery{margin:2px 0}
+ #camAsk #testResult{font-size:13px}
+}
 </style></head><body>
 <main class="covered" id="world" aria-label="星座圣诞树">
 <canvas id="back"></canvas><canvas id="float"></canvas><canvas id="cast"></canvas><canvas id="air"></canvas>
@@ -693,7 +720,7 @@ body>dialog{overscroll-behavior-y:contain}
 <button id="again" hidden class="quiet sceneOnly" title="重播星空" aria-label="重播星空"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.4 8M3 4v6h6"/></svg><span>重播</span></button>
 <button id="skip">跳过开场</button>
 <button id="scatter" class="sceneOnly" title="散开或重聚" aria-label="散开或重聚" hidden><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5 5l14 14M5 19L19 5"/><circle cx="12" cy="12" r="5"/></svg><span>散开</span></button>
-<button id="gesture" class="sceneOnly" title="可选手势" aria-label="可选手势" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 13V7a1.5 1.5 0 0 1 3 0v5-8a1.5 1.5 0 0 1 3 0v7-9a1.5 1.5 0 0 1 3 0v9-7a1.5 1.5 0 0 1 3 0v10l2-2a1.8 1.8 0 0 1 3 1.9l-5 6.2Q16 22 12 22H9Q5 21 4 18l-2-5a1.6 1.6 0 0 1 3-1z"/></svg><span>手势</span></button></div>
+<button id="gesture" title="可选手势" aria-label="可选手势" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 13V7a1.5 1.5 0 0 1 3 0v5-8a1.5 1.5 0 0 1 3 0v7-9a1.5 1.5 0 0 1 3 0v9-7a1.5 1.5 0 0 1 3 0v10l2-2a1.8 1.8 0 0 1 3 1.9l-5 6.2Q16 22 12 22H9Q5 21 4 18l-2-5a1.6 1.6 0 0 1 3-1z"/></svg><span>手势</span></button></div>
 <div class="group">
 <button id="photos" aria-label="管理照片" title="管理照片"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5-5 3 3 3-4 5 5"/></svg><span>照片</span></button>
 <button id="editCover" class="quiet" title="写祝福" aria-label="写祝福"><svg viewBox="0 0 24 24"><path d="M4 16 17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1Z M14 6l4 4"/></svg><span>写祝福</span></button>
@@ -724,7 +751,8 @@ body>dialog{overscroll-behavior-y:contain}
  <div class="how"><b>张开手掌</b><span>让星光散开</span><b>合拢握拳</b><span>让星光聚成树</span><b>比出 OK</b><span>随机展阅一张已添加的照片</span></div>
  <p>只用相机，不用麦克风。画面在本机处理，不保存、不上传。隐藏预览仍可识别，切到后台会自动关闭。</p>
 <div id="handStatus">
- <p id="handNote">首次使用约需 8.9 MB。可先检测，只加载公开资源，不调用相机。</p>
+ <p id="handNote">资源约 8.9 MB。自动比较原站与 jsDelivr，检测时不开相机。</p>
+ <div id="delivery"><span>手势下载线路</span><select id="routeMode" aria-label="手势资源下载线路"><option value="auto">自动选择</option><option value="cdn">优先加速</option><option value="origin">仅用原站</option></select></div>
  <progress id="testMeter" max="100" value="0" hidden aria-label="手势资源进度"></progress>
  <p id="testResult" role="status"></p>
  <div class="testActions"><button type="button" id="tryFiles">检测手势资源</button><button type="button" id="linkOut">复制测试链接</button></div>
@@ -2086,7 +2114,7 @@ function unfoldPanel(panel){
  anim.finished.then(()=>{if(panelMotions.get(panel)===state){anim.cancel();state.anim=null}},()=>{});
 }
 function foldPanel(panel,fast=false){
- if(panel.id==='camAsk')endCheck();
+
  if(!panel.open||panel.classList.contains('leaving'))return;if(!fast)cue('tap',.57);
  if(panel.id==='focus'){closeView();return}
  const previous=panelMotions.get(panel)||{dx:0,dy:30};
@@ -2426,7 +2454,7 @@ const view=$('viewcam'),camAsk=$('camAsk'),gest=$('gesture'),tracking=$('trackin
 
 // Only static gesture components pass through this loader. Camera frames and photos stay in memory.
 const handKeys=['mp-hand','mp-lib','mp-js','mp-core'], stepBytes=1024*1024;
-const partial=new Map(),readyFiles=new Map();
+const partial=new Map(),readyFiles=new Map(),inFlight=new Map();
 const partCache=location.protocol==='https:'&&window.isSecureContext?
  Promise.resolve().then(()=>window.caches.open('starlight-public-hand-v1')).catch(()=>null):Promise.resolve(null);
 const mb=n=>(n/1000000).toFixed(1);
@@ -2441,24 +2469,42 @@ function bounded(p,ms,err,late){
 }
 function smallWait(ms){return new Promise(ok=>setTimeout(ok,ms))}
 function safeCache(p){return bounded(p,450,Error('cache')).catch(()=>null)}
-function job(kind){return {kind,ids:handKeys.slice(),active:true,requests:new Set(),amounts:new Map(),phase:'files',retry:new Map(),started:performance.now()}}
+function job(kind){return {kind,ids:handKeys.slice(),active:true,requests:new Set(),amounts:new Map(),phase:'files',retry:new Map(),started:performance.now(),local:new Map()}}
 function checkActive(j){if(j&&!j.active)throw failure('cancel','已取消')}
 function cancelWork(j){if(!j)return;j.active=false;for(const stop of [...j.requests])stop();j.requests.clear()}
 function progress(j,id,n){
  if(!j?.active)return;
  if(id)j.amounts.set(id,n);
  if(j.phase!=='files'||j.kind==='export')return;
- let total=0,done=0;
+ let total=0,done=0,local=0;
  for(const k of j.ids){
   const len=cardAssets[k][1];total+=len;
-  done+=readyFiles.has(k)||$(k).textContent.length?len:Math.min(len,j.amounts.get(k)||0)
+  done+=readyFiles.has(k)||$(k).textContent.length?len:Math.min(len,j.amounts.get(k)||0);
+  local+=j.local.get(k)||0
  }
+ const now=performance.now(),retry=Math.max(0,...j.retry.values()),paid=Math.max(0,done-local);
+ if(!retry&&done!==total&&j.paint&&now-j.paint<100)return;
+ j.paint=now;
+ const rate=paid/Math.max(1,now-j.started);
+ const percent=Math.min(99,Math.floor(100*done/total));
  const status=j.kind==='check'?$('testResult'):$('tracking'),bar=j.kind==='check'?$('testMeter'):$('handMeter');
- const retry=Math.max(0,...j.retry.values());
- const label=retry?'重连 '+retry+'/2':done===total?'校验模型':'手势资源 '+Math.floor(100*done/total)+'%';
- const txt=label+'\n'+mb(done)+' / '+mb(total)+' MB';
+ let label=retry?'重连 '+retry+'/2':done===total?'校验资源':'手势资源 '+percent+'%';
+ let stream='';
+ if(done<total&&!retry){
+  if(j.route)stream=transportNames[j.route];
+  if(now-j.started>1400&&rate>2&&paid>32000){
+   const speed=rate>1000?(rate/1000).toFixed(1)+' MB/s':Math.round(rate)+' KB/s';
+   const seconds=Math.max(1,Math.ceil((total-done)/(1000*rate)));
+   stream=(stream?stream+' · ':'')+speed+(j.kind==='check'?' · 约 '+seconds+' 秒':'')
+  }
+ }
+ const txt=label+'\n'+mb(done)+' / '+mb(total)+' MB'+(stream?'\n'+stream:'');
  if(status.textContent!==txt)status.textContent=txt;
- bar.hidden=false;bar.max=total;bar.value=done
+ bar.hidden=false;bar.max=total;bar.value=done;
+ if(j.kind==='check'){
+  const badge=percent+'%';
+  if(gest.dataset.load!==badge)gest.dataset.load=badge
+ }
 }
 function stage(j,name){
  if(!j?.active||j.kind==='export')return;
@@ -2513,40 +2559,192 @@ function getPart(id,at,size,j,attempt){
   }catch(ex){end(ex.diagnostic?ex:failure('N3',desc+'请求失败'))}
  })
 }
+
+// Both routes serve the same immutable files. Check the bytes before using or caching a part.
+const staticRoute='https://cdn.jsdelivr.net/gh/uukmisi/gesture-christmas-tree@a05227ff344a76093a8887832d268370ee9abd4e/starlight/';
+const handDigests={"mp-lib":["4404232e72bcd760f44c08839649965bd1a93726649ec13d00f5ccd18cb1bec0"],"mp-js":["121e8b14452ad6ef4f225a4af721874f583a51e9cefedc49d19558cb5747a3fa"],"mp-core":["51f9e4dccce32ad8cbc481df54925a274dde4d53948581a9a135491d381bcb36","20be63eb32f41f2f29bcabf9704e1565ffdc26088ddc2e6bdff673f50683aa91","94961e80ad5362158cdad0820f694b16873de03761feed98f2024682bece00f8"],"mp-lite-js":["428c5166418d627982800908c1828ac95567991b35a29988225932c0a1c2b66d"],"mp-lite-core":["817833d856fe05857fe8aeedea02b247c357247f8f33ef6589e35bed4bfbddaf","c0205822019342a38139ff6fac03ec6c839f1f6e33f8ba18c0c8af63f9b27a5d","5c3271f73ec2f051d327f43567534dcbcb47fa5584f2c0e9ebb9a88eee96d2aa"],"mp-hand":["f38119cfc721addd4d0cc2eb3500273f0c0f432e7be96f137d15c074a35d5311","90c0eb3ef3ac154a840510efac2186e0b024956b113933b351bd3d3651788260","e2d1b1bf2605fec3be1c5cee5595e8624510870b3113fca7ca7707712845591d","ae883dc6490434f828d92886cb64c54eb78e66516187ff6815f3c4699f40adbb","2b20c1a2fb6c3f7ba037e500825640e6c1b7fa42ae8f88f3e2e54dbae8f4ded1","fc1b84289fe69475076522430cad6ed4d00dff0a576df35c003c3cd8b0c210f2"]};
+const canCheck=!!globalThis.crypto?.subtle;
+const fastPath=canCheck&&typeof AbortController==='function'&&typeof ReadableStream==='function'&&typeof fetch==='function';
+const transportNames={origin:'原站',cdn:'加速',race:'正在选线',cached:'本机缓存'};
+async function genuine(id,at,buf){
+ if(!canCheck)return true;
+ const raw=new Uint8Array(await bounded(crypto.subtle.digest('SHA-256',buf),4500,failure('D1','校验超时')));
+ let hex='';for(const x of raw)hex+=x.toString(16).padStart(2,'0');
+ return hex===handDigests[id][at/stepBytes]
+}
+function firstWorking(promises){
+ return new Promise((resolve,reject)=>{
+  let failures=0;
+  promises.forEach(p=>p.then(resolve,err=>{if(++failures===promises.length)reject(err)}))
+ })
+}
+function streamOffer(id,at,j,source){
+ const [file,length]=cardAssets[id];
+ const remote=source==='cdn',name=resourceName(id);
+ let stopped=false,reader=null,ctrl=new AbortController();
+ function stop(){
+  if(stopped)return;stopped=true;j.requests.delete(stop);
+  try{ctrl.abort()}catch{}
+  try{reader?.cancel()?.catch(()=>{})}catch{}
+ }
+ async function wait(p){
+  const err=failure('N1',name+'下载停滞');
+  const v=await bounded(p,12000,err);
+  checkActive(j);if(stopped)throw failure('cancel','已取消');return v
+ }
+ async function next(){
+  const {done,value}=await wait(reader.read());
+  if(done)return null;
+  return value
+ }
+ const start=(async()=>{
+  checkActive(j);j.requests.add(stop);
+  const headers={};
+  if(at&&!remote)headers.Range='bytes='+at+'-'+(length-1);
+  const url=remote?staticRoute+file:new URL(file,location.href).href;
+  const r=await wait(fetch(url,{signal:ctrl.signal,mode:remote?'cors':'same-origin',referrerPolicy:'no-referrer',credentials:'omit',redirect:'error',headers}));
+  const resume=at&&r.status===206&&r.headers.get('Content-Range')==='bytes '+at+'-'+(length-1)+'/'+length;
+  if((!resume&&r.status!==200)||!r.body?.getReader)throw failure('N2',name+'响应异常（'+r.status+'）');
+  reader=r.body.getReader();
+  const begin=resume?at:0,prefix=[];let firstTime=0,firstSize=0;
+  let loaded=0,target=Math.min(length-begin,131072);
+  while(loaded<target){
+   const bytes=await next();if(!bytes)throw failure('N3',name+'传输中断');
+   prefix.push(bytes);loaded+=bytes.length;
+   if(!firstTime){firstTime=performance.now();firstSize=bytes.length}
+  }
+  const sampleRate=loaded>firstSize?(loaded-firstSize)/Math.max(1,performance.now()-firstTime):0;
+  return {source,begin,prefix,next,stop,sampleRate,loaded}
+ })().catch(err=>{stop();throw err});
+ return {start,stop,source}
+}
+function modeFor(j){
+ if(!fastPath)return 'origin';
+ return $('routeMode').value
+}
+function otherLane(lane){return lane==='cdn'?'origin':'cdn'}
+async function chooseStream(id,at,j,retry){
+ checkActive(j);
+ const big=cardAssets[id][1]>stepBytes,mode=modeFor(j);
+ const preferred=mode!=='auto'?mode:j.preferred;
+ let lane=retry||((at>=cardAssets[id][1]*.65&&mode==='auto')?'origin':preferred);
+ if(!big&&!lane)lane='origin';
+ if(!lane&&j.routePromise)lane=await j.routePromise;
+ checkActive(j);
+ if(lane)return streamOffer(id,at,j,lane).start;
+ // Compare a small initial sample. On a slow start, allow the other route to demonstrate its sustained throughput.
+ const routes=['cdn','origin'].map(k=>streamOffer(id,at,j,k));
+ j.route='race';progress(j);
+ const began=performance.now();
+ const choice=(async()=>{
+  const first=await firstWorking(routes.map(route=>route.start));
+  const lag=performance.now()-began;
+  if(first.sampleRate>460||(!first.sampleRate&&lag<1100))return first;
+  const rival=routes.find(r=>r.source!==first.source);
+  const grace=first.sampleRate>220?1550:4200;
+  const second=await Promise.race([rival.start.catch(()=>null),smallWait(grace).then(()=>null)]);
+  checkActive(j);
+  if(!second)return first;
+  const v1=first.sampleRate||first.loaded/Math.max(1,lag);
+  const v2=second.sampleRate||second.loaded/Math.max(1,performance.now()-began);
+  const remain=off=>Math.max(1,cardAssets[id][1]-off.begin-off.loaded);
+  if(remain(second)/v2<remain(first)/v1*.78)return second;
+  return first
+ })();
+ j.routePromise=choice.then(win=>win.source,()=>null);
+ try{
+  const chosen=await choice;
+  j.preferred=chosen.source;
+  for(const r of routes)if(r.source!==chosen.source)r.stop();
+  return chosen
+ }catch(ex){routes.forEach(r=>r.stop());throw ex}
+}
+async function acceptStream(id,state,j,source){
+ const len=cardAssets[id][1],start=state.at;
+ const input=await chooseStream(id,start,j,source);
+ if(len>stepBytes)j.route=input.source;
+ let offset=input.begin;
+ try{
+  const append=async bytes=>{
+   checkActive(j);
+   if(bytes.length+offset>len)throw failure('N2',resourceName(id)+'文件长度异常');
+   const skip=Math.min(bytes.length,Math.max(0,start-offset));
+   if(bytes.length>skip)state.bytes.set(bytes.subarray(skip),offset+skip);
+   offset+=bytes.length;
+   progress(j,id,Math.max(start,offset));
+   while(state.at<len&&offset>=Math.min(len,state.at+stepBytes)){
+    const at=state.at,block=state.bytes.subarray(at,Math.min(len,at+stepBytes));
+    if(!await genuine(id,at,block))throw failure('D1',resourceName(id)+'校验失败');
+    checkActive(j);remember(id,at,block);state.at+=block.length
+   }
+  };
+  for(const part of input.prefix)await append(part);
+  while(offset<len){
+   const block=await input.next();if(!block)throw failure('N3',resourceName(id)+'下载中断');
+   await append(block)
+  }
+ }catch(err){err.lane=input.source;throw err}finally{input.stop()}
+}
 async function obtain(id,j){
  checkActive(j);
- if(readyFiles.has(id))return readyFiles.get(id);
+ const running=inFlight.get(id);
+ if(running&&running.job!==j&&running.job.active){
+   try{await running.request}catch{}
+   checkActive(j)
+ }
+ const task={job:j,request:fetchAsset(id,j)};
+ inFlight.set(id,task);
+ try{return await task.request}finally{if(inFlight.get(id)===task)inFlight.delete(id)}
+}
+async function fetchAsset(id,j){
+ checkActive(j);
+ if(readyFiles.has(id)){j.local.set(id,cardAssets[id][1]);return readyFiles.get(id)}
  const embedded=$(id).textContent.trim();
  if(embedded){
+  j.local.set(id,cardAssets[id][1]);
   const b=typeof Uint8Array.fromBase64==='function'?Uint8Array.fromBase64(embedded):Uint8Array.from(atob(embedded),c=>c.charCodeAt(0));readyFiles.set(id,b);return b
  }
- const len=cardAssets[id][1];let state=partial.get(id);
- if(!state){state={bytes:new Uint8Array(len),at:0};partial.set(id,state)}
- while(state.at<len){
-  checkActive(j);
-  const at=state.at,size=Math.min(stepBytes,len-at);
-  progress(j,id,at);
-  let block=await safeCache(recover(id,at,size));checkActive(j);
-  if(!block){
-   for(let attempt=0;attempt<=2;attempt++){
-    checkActive(j);
-    try{block=await getPart(id,at,size,j,attempt);break}catch(err){
-     checkActive(j);
-     if(attempt===2||navigator.onLine===false)throw err;
-     j.retry.set(id,attempt+1);progress(j,id,at);
-     await smallWait(600*(attempt+1))
-    }
-   }
-   checkActive(j);
-   if(block.length===len){for(let k=0;k<len;k+=stepBytes)remember(id,k,block.subarray(k,k+stepBytes))}
-   else remember(id,at,block)
+ // A cancelled request keeps only complete verified parts. Concurrent export jobs use separate buffers.
+ const len=cardAssets[id][1],prev=partial.get(id);
+ const state=prev&&!prev.inUse?prev:{bytes:new Uint8Array(len),at:0};
+ state.inUse=true;partial.set(id,state);
+ try{
+  while(state.at<len){
+   const at=state.at,size=Math.min(stepBytes,len-at);
+   let block=await safeCache(recover(id,at,size));checkActive(j);
+   if(!block||!await genuine(id,at,block))break;
+   checkActive(j);state.bytes.set(block,at);state.at+=size
   }
-  checkActive(j);j.retry.delete(id);
-  if(block.length===len){state.bytes=block;state.at=len}
-  else if(state.at===at){state.bytes.set(block,at);state.at+=block.length}
-  progress(j,id,state.at)
- }
- checkActive(j);readyFiles.set(id,state.bytes);partial.delete(id);return state.bytes
+  j.local.set(id,state.at);progress(j,id,state.at);
+  let tries=0,nextRoute;
+  while(state.at<len){
+   checkActive(j);
+   try{
+    if(fastPath&&tries<2){
+     await acceptStream(id,state,j,nextRoute);
+    }else{
+     j.route='origin';
+     const at=state.at,size=Math.min(stepBytes,len-at);
+     let block=await getPart(id,at,size,j,0);checkActive(j);
+     const pos=block.length===len?0:at;
+     for(let index=0;index<block.length;index+=stepBytes){
+      const chunk=block.subarray(index,index+stepBytes);
+      if(!await genuine(id,pos+index,chunk))throw failure('D1',resourceName(id)+'校验失败');
+      checkActive(j);remember(id,pos+index,chunk);state.bytes.set(chunk,pos+index);state.at=pos+index+chunk.length
+     }
+    }
+    j.retry.delete(id);progress(j,id,state.at)
+   }catch(err){
+    checkActive(j);
+    if(tries>=2||navigator.onLine===false)throw err.diagnostic?err:failure('N3',resourceName(id)+'连接中断');
+    tries++;const route=err.lane||nextRoute||j.preferred||(modeFor(j)==='cdn'?'cdn':'origin');
+    nextRoute=modeFor(j)==='origin'?'origin':otherLane(route);
+    if(state.at>0&&nextRoute==='cdn'&&modeFor(j)==='auto')nextRoute='origin';
+    j.retry.set(id,tries);progress(j,id,state.at);await smallWait(450*tries)
+   }
+  }
+  checkActive(j);readyFiles.set(id,state.bytes);if(partial.get(id)===state)partial.delete(id);return state.bytes
+ }finally{state.inUse=false}
 }
 async function unpack(id,j){
  const bytes=await obtain(id,j);checkActive(j);
@@ -2612,42 +2810,58 @@ async function handEngine(j){
   return direct
  }catch(e){throw e.diagnostic?e:failure('E1','资源已就绪，但识别引擎启动失败')}
 }
+function prepUI(){
+ const active=!!probeJob;
+ $('tryFiles').textContent=active?'暂停下载':verified?'重新检测':'检测手势资源';
+ $('noCam').textContent=active?'边看边加载':'继续用点击';
+ $('allowCam').disabled=active;
+ $('allowCam').textContent=active?'准备中…':'开启摄像头';
+ $('routeMode').disabled=active;
+ if(!active)$('testMeter').hidden=true
+}
 function endCheck(clear=true){
  const j=probeJob;if(!j)return;
  probeJob=null;cancelWork(j);
- $('tryFiles').textContent=verified?'重新检测':'检测手势资源';
- $('testMeter').hidden=true;
- if(clear)$('testResult').textContent='';
+ prepUI();
+ if(clear){$('testResult').textContent='';delete gest.dataset.load}
 }
 const innerWechat=/MicroMessenger/i.test(navigator.userAgent);
-if(innerWechat)$('handNote').textContent='微信里加载较慢时，可先复制链接到系统浏览器。检测只加载约 8.9 MB 资源，不使用相机。';
+if(innerWechat)$('handNote').textContent='约 8.9 MB，自动比较原站与 jsDelivr。检测时不开相机，可边看边加载。';
 if(location.protocol!=='https:'){
- $('linkOut').hidden=true;$('handNote').textContent='手势资源已内嵌。检测时不使用相机。'
+ $('linkOut').hidden=true;$('handNote').textContent='手势资源已内嵌。检测时不使用相机。';
+ $('delivery').hidden=true
+}else if(!fastPath){
+ $('routeMode').value='origin';$('delivery').hidden=true
 }
 function detail(err){
  const code=err.diagnostic;
  const msg=code?err.message:'手势初始化遇到问题';
  let hint='请复制链接到 Safari、Chrome 或 Edge 再试。';
- if(/^N/.test(code))hint='已保留下载完成的分段。换个网络后点「重新检测」。';
+ if(/^N/.test(code))hint='已保留完整分段。可换条线路后点「重新检测」。';
  else if(/^D/.test(code))hint='请重新检测资源，或换用系统浏览器。';
  else if(code==='V1')hint='请让页面保持在前台，或复制链接到系统浏览器重试。';
  return '〔'+(code||'E0')+'〕'+msg+'。'+hint
 }
 $('tryFiles').onclick=async()=>{
- if(probeJob){endCheck();$('testResult').textContent='已暂停，可继续检测。';fitDialog();return}
+ if(probeJob){endCheck();$('testResult').textContent='已暂停，完成的分段已保留。';fitDialog();return}
  if(cameraOpen)return;
  $('camError').textContent='';$('linkNotice').textContent='';$('plainLink').hidden=true;
  const j=probeJob=job('check');
- $('tryFiles').textContent='暂停检测';
- progress(j);fitDialog();
+ prepUI();progress(j);fitDialog();
  try{
   await checkResources(j);checkActive(j);
-  $('testResult').textContent='资源检测通过 · 已解压 4 项资源\n现在可以开启摄像头。'
+  $('testResult').textContent='资源检测通过 · '+(j.route&&j.route!=='race'?transportNames[j.route]:'本机缓存')+'\n现在可以开启摄像头。';
+  gest.dataset.load='✓';
+  if(!camAsk.open||camAsk.classList.contains('leaving'))toast('手势已准备好 · 点击小手开启相机')
  }catch(err){
   if(probeJob!==j||!j.active)return;
-  $('testResult').textContent=detail(err)
+  $('testResult').textContent=detail(err);gest.dataset.load='!';
+  if(!camAsk.open||camAsk.classList.contains('leaving'))toast('手势准备暂停 · 点小手查看原因')
  }finally{
-  if(probeJob===j){endCheck(false);$('tryFiles').textContent='重新检测';fitDialog();$('testResult').scrollIntoView({block:'nearest'})}
+  if(probeJob===j){
+   endCheck(false);$('tryFiles').textContent='重新检测';
+   if(camAsk.open){fitDialog();$('testResult').scrollIntoView({block:'nearest'})}
+  }
  }
 };
 $('linkOut').onclick=async()=>{
@@ -2662,12 +2876,13 @@ $('linkOut').onclick=async()=>{
  $('linkNotice').textContent=ok?'已复制。请粘贴到系统浏览器地址栏打开。':'请长按选中网址复制，再粘贴到系统浏览器。';
  fitDialog();$('linkNotice').scrollIntoView({block:'nearest'})
 };
-camAsk.addEventListener('close',()=>endCheck());
 function offerCamera(){
  $('camError').textContent='';$('linkNotice').textContent='';$('plainLink').hidden=true;
- $('testResult').textContent=verified?'手势资源已就绪。':'';$('allowCam').textContent='开启摄像头';
- $('tryFiles').textContent=verified?'重新检测':'检测手势资源';
- unfoldPanel(camAsk)
+ if(!probeJob){
+  if(verified)$('testResult').textContent='手势资源已就绪，可直接开启摄像头。';
+  delete gest.dataset.load
+ }
+ prepUI();unfoldPanel(camAsk)
 }
 function readPose(lm,aspect){
  if(!lm||lm.length<21)return '';
@@ -2835,7 +3050,7 @@ function showCamError(err){
 }
 async function startCamera(){
  if(cameraOpen)return;
- endCheck();foldPanel(camAsk);const my=++camToken;cameraOpen=true;
+ if(probeJob)return;delete gest.dataset.load;endCheck();foldPanel(camAsk);const my=++camToken;cameraOpen=true;
  const j=camJob=job('camera');
  gest.setAttribute('aria-pressed','true');gest.title='关闭摄像头';
  $('cameraBox').hidden=false;
@@ -2882,7 +3097,7 @@ $('copy').onclick=async()=>{
  const clone=master.cloneNode(true);
  for(const id in cardAssets)clone.querySelector('#'+id).textContent=$(id).textContent;
  const policy=clone.querySelector('meta[http-equiv="Content-Security-Policy"]');
- policy.content=policy.content.replace("connect-src 'self' blob:","connect-src blob:");
+ policy.content=policy.content.replace(/connect-src [^;]+;/,"connect-src blob:;");
  clone.querySelector('#data').textContent=JSON.stringify(config).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
  download(new Blob(['<!doctype html>\n',clone.outerHTML],{type:'text/html;charset=utf-8'}),titleFor('html'));dismiss();if(!cover)skipAll();toast('已生成含当前祝福和照片的互动贺卡')
 };
